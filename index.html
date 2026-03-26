@@ -1,0 +1,1944 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lalo Casas — Encuentra Tu Hogar Ideal</title>
+  <meta name="description" content="Lalo Casas: Las mejores propiedades para comprar y rentar. Casas, departamentos y terrenos con tecnología al servicio de tu búsqueda.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ========================================
+       CSS VARIABLES
+    ======================================== */
+    :root {
+      --color-primary: #F5B731;
+      --color-primary-light: #FFF3D6;
+      --color-primary-dark: #D4981A;
+      --color-bg: #FAFAFA;
+      --color-bg-white: #FFFFFF;
+      --color-text: #1A1A2E;
+      --color-text-secondary: #5A5A72;
+      --color-text-muted: #8E8EA0;
+      --color-border: rgba(26, 26, 46, 0.08);
+      --color-border-strong: rgba(26, 26, 46, 0.14);
+      --color-shadow: rgba(26, 26, 46, 0.06);
+      --color-cta-bg: #FFF8E7;
+      --font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 24px;
+      --radius-full: 9999px;
+      --spacing-xs: 0.25rem;
+      --spacing-sm: 0.5rem;
+      --spacing-md: 1rem;
+      --spacing-lg: 1.5rem;
+      --spacing-xl: 2rem;
+      --spacing-2xl: 3rem;
+      --spacing-3xl: 4rem;
+      --spacing-4xl: 6rem;
+      --max-width: 1200px;
+      --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ========================================
+       RESET & BASE
+    ======================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: var(--font-family);
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--color-text);
+      background-color: var(--color-bg);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+      transition: color var(--transition);
+    }
+
+    ul { list-style: none; }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    h1, h2, h3, h4 {
+      line-height: 1.2;
+      font-weight: 700;
+    }
+
+    /* ========================================
+       UTILITY
+    ======================================== */
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 var(--spacing-md);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ========================================
+       DECORATIVE BLOBS
+    ======================================== */
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .blob--yellow {
+      background: var(--color-primary);
+      opacity: 0.12;
+    }
+
+    .blob--yellow-solid {
+      background: var(--color-primary-light);
+    }
+
+    .blob--outline {
+      border: 2px dashed var(--color-primary);
+      opacity: 0.3;
+      background: transparent;
+    }
+
+    /* ========================================
+       HEADER / NAV
+    ======================================== */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(250, 250, 250, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--color-border);
+      transition: box-shadow var(--transition);
+    }
+
+    .header.scrolled {
+      box-shadow: 0 2px 20px var(--color-shadow);
+    }
+
+    .header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 4rem;
+    }
+
+    .header__logo {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--color-text);
+    }
+
+    .header__logo-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--color-primary);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .header__nav {
+      display: none;
+      gap: var(--spacing-xl);
+    }
+
+    .header__nav a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--color-text-secondary);
+      position: relative;
+    }
+
+    .header__nav a:hover,
+    .header__nav a.active {
+      color: var(--color-text);
+    }
+
+    .header__nav a.active::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--color-primary);
+      border-radius: 1px;
+    }
+
+    .header__cta {
+      display: none;
+      padding: 0.6rem 1.4rem;
+      background: var(--color-text);
+      color: white;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border-radius: var(--radius-full);
+      transition: transform var(--transition), background var(--transition);
+    }
+
+    .header__cta:hover {
+      background: #2d2d48;
+      transform: translateY(-1px);
+    }
+
+    .hamburger {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 0.5rem;
+      z-index: 110;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--color-text);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 5px);
+    }
+
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(5px, -5px);
+    }
+
+    /* Mobile menu */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 4rem;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--color-bg-white);
+      z-index: 99;
+      padding: var(--spacing-xl);
+      flex-direction: column;
+      gap: var(--spacing-lg);
+    }
+
+    .mobile-menu.active {
+      display: flex;
+    }
+
+    .mobile-menu a {
+      font-size: 1.1rem;
+      font-weight: 500;
+      padding: var(--spacing-md) 0;
+      border-bottom: 1px solid var(--color-border);
+      color: var(--color-text);
+    }
+
+    .mobile-menu .btn-mobile-cta {
+      margin-top: var(--spacing-md);
+      padding: 1rem;
+      background: var(--color-primary);
+      color: var(--color-text);
+      font-weight: 700;
+      font-size: 1rem;
+      border-radius: var(--radius-md);
+      text-align: center;
+    }
+
+    /* ========================================
+       HERO SECTION
+    ======================================== */
+    .hero {
+      padding-top: 6rem;
+      padding-bottom: var(--spacing-3xl);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero__inner {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--spacing-2xl);
+      align-items: center;
+    }
+
+    .hero__content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero__badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+      padding: 0.4rem 1rem;
+      background: var(--color-primary-light);
+      border-radius: var(--radius-full);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--color-primary-dark);
+      margin-bottom: var(--spacing-lg);
+    }
+
+    .hero__badge-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--color-primary);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .hero__title {
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: var(--spacing-lg);
+      letter-spacing: -0.02em;
+    }
+
+    .hero__title span {
+      color: var(--color-primary);
+    }
+
+    .hero__subtitle {
+      font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+      color: var(--color-text-secondary);
+      max-width: 480px;
+      margin-bottom: var(--spacing-xl);
+      line-height: 1.7;
+    }
+
+    .hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--spacing-md);
+      margin-bottom: var(--spacing-2xl);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--spacing-sm);
+      padding: 0.85rem 1.8rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: var(--radius-full);
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn--primary {
+      background: var(--color-primary);
+      color: var(--color-text);
+    }
+
+    .btn--primary:hover {
+      background: var(--color-primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(245, 183, 49, 0.3);
+    }
+
+    .btn--outline {
+      background: transparent;
+      color: var(--color-text);
+      border: 2px solid var(--color-border-strong);
+    }
+
+    .btn--outline:hover {
+      border-color: var(--color-text);
+      transform: translateY(-2px);
+    }
+
+    .hero__stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--spacing-md);
+    }
+
+    .stat {
+      text-align: center;
+      padding: var(--spacing-md);
+      background: var(--color-bg-white);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-border);
+    }
+
+    .stat__number {
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      font-weight: 800;
+      color: var(--color-text);
+      letter-spacing: -0.02em;
+    }
+
+    .stat__number span {
+      color: var(--color-primary);
+    }
+
+    .stat__label {
+      font-size: 0.75rem;
+      color: var(--color-text-muted);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    /* Hero images */
+    .hero__visual {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero__image-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: var(--spacing-md);
+    }
+
+    .hero__img {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      position: relative;
+    }
+
+    .hero__img--large {
+      grid-column: 1 / -1;
+      aspect-ratio: 16/9;
+    }
+
+    .hero__img img,
+    .property-card__img img,
+    .projects__img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero__blob-1 {
+      width: 200px;
+      height: 200px;
+      top: -30px;
+      right: -40px;
+    }
+
+    .hero__blob-2 {
+      width: 120px;
+      height: 120px;
+      bottom: 30px;
+      left: -20px;
+    }
+
+    /* ========================================
+       SECTION COMMON
+    ======================================== */
+    .section {
+      padding: var(--spacing-3xl) 0;
+    }
+
+    .section__header {
+      text-align: center;
+      margin-bottom: var(--spacing-2xl);
+    }
+
+    .section__tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--color-primary-dark);
+      background: var(--color-primary-light);
+      padding: 0.3rem 0.9rem;
+      border-radius: var(--radius-full);
+      margin-bottom: var(--spacing-md);
+      letter-spacing: 0.03em;
+    }
+
+    .section__title {
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .section__subtitle {
+      font-size: 1rem;
+      color: var(--color-text-secondary);
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    /* ========================================
+       FEATURED PROPERTIES
+    ======================================== */
+    .properties__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--spacing-lg);
+    }
+
+    .property-card {
+      background: var(--color-bg-white);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--color-border);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .property-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px var(--color-shadow);
+    }
+
+    .property-card__img {
+      position: relative;
+      aspect-ratio: 16/10;
+      overflow: hidden;
+    }
+
+    .property-card__badge {
+      position: absolute;
+      top: var(--spacing-md);
+      left: var(--spacing-md);
+      padding: 0.3rem 0.75rem;
+      border-radius: var(--radius-full);
+      font-size: 0.75rem;
+      font-weight: 600;
+      z-index: 2;
+    }
+
+    .property-card__badge--sale {
+      background: var(--color-primary);
+      color: var(--color-text);
+    }
+
+    .property-card__badge--rent {
+      background: var(--color-text);
+      color: white;
+    }
+
+    .property-card__body {
+      padding: var(--spacing-lg);
+    }
+
+    .property-card__price {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--color-text);
+      margin-bottom: var(--spacing-xs);
+    }
+
+    .property-card__price small {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--color-text-muted);
+    }
+
+    .property-card__name {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .property-card__location {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-xs);
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+      margin-bottom: var(--spacing-md);
+    }
+
+    .property-card__features {
+      display: flex;
+      gap: var(--spacing-lg);
+      padding-top: var(--spacing-md);
+      border-top: 1px solid var(--color-border);
+    }
+
+    .property-card__feature {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-xs);
+      font-size: 0.8rem;
+      color: var(--color-text-secondary);
+      font-weight: 500;
+    }
+
+    .feature-icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* ========================================
+       VALUE PROPOSITION
+    ======================================== */
+    .value {
+      background: var(--color-bg-white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .value__inner {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--spacing-2xl);
+      align-items: center;
+    }
+
+    .value__content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .value__list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-lg);
+      margin-top: var(--spacing-xl);
+    }
+
+    .value__item {
+      display: flex;
+      gap: var(--spacing-md);
+      align-items: flex-start;
+    }
+
+    .value__icon {
+      width: 48px;
+      height: 48px;
+      min-width: 48px;
+      background: var(--color-primary-light);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .value__icon svg {
+      width: 22px;
+      height: 22px;
+      color: var(--color-primary-dark);
+    }
+
+    .value__item-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .value__item-desc {
+      font-size: 0.9rem;
+      color: var(--color-text-secondary);
+      line-height: 1.6;
+    }
+
+    .value__images {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--spacing-md);
+      position: relative;
+      z-index: 2;
+    }
+
+    .value__img {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      aspect-ratio: 3/4;
+    }
+
+    .value__img:nth-child(2) {
+      margin-top: var(--spacing-2xl);
+    }
+
+    .value__img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .value__decorative-sun {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 60px;
+      height: 60px;
+      z-index: 3;
+    }
+
+    /* ========================================
+       FEATURED PROJECTS
+    ======================================== */
+    .projects__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--spacing-md);
+    }
+
+    .projects__item {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      position: relative;
+      aspect-ratio: 16/10;
+    }
+
+    .projects__item--tall {
+      aspect-ratio: 3/4;
+    }
+
+    .projects__item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .projects__item:hover img {
+      transform: scale(1.05);
+    }
+
+    .projects__overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: var(--spacing-lg);
+      background: linear-gradient(transparent, rgba(0,0,0,0.7));
+      color: white;
+    }
+
+    .projects__overlay h3 {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .projects__overlay p {
+      font-size: 0.8rem;
+      opacity: 0.85;
+    }
+
+    /* ========================================
+       CTA SECTION
+    ======================================== */
+    .cta-section {
+      padding: var(--spacing-3xl) 0;
+    }
+
+    .cta-section__card {
+      background: var(--color-primary-light);
+      border-radius: var(--radius-xl);
+      padding: var(--spacing-2xl) var(--spacing-lg);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section__card::before {
+      content: '';
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 200px;
+      height: 200px;
+      background: var(--color-primary);
+      opacity: 0.15;
+      border-radius: 50%;
+    }
+
+    .cta-section__card::after {
+      content: '';
+      position: absolute;
+      bottom: -40px;
+      left: -40px;
+      width: 150px;
+      height: 150px;
+      background: var(--color-primary);
+      opacity: 0.1;
+      border-radius: 50%;
+    }
+
+    .cta-section__title {
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      font-weight: 800;
+      margin-bottom: var(--spacing-md);
+      position: relative;
+      z-index: 2;
+    }
+
+    .cta-section__text {
+      font-size: 1rem;
+      color: var(--color-text-secondary);
+      max-width: 480px;
+      margin: 0 auto var(--spacing-xl);
+      position: relative;
+      z-index: 2;
+    }
+
+    .cta-section__actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--spacing-md);
+      position: relative;
+      z-index: 2;
+    }
+
+    .cta-section__images {
+      display: none;
+    }
+
+    /* ========================================
+       TESTIMONIALS
+    ======================================== */
+    .testimonials {
+      background: var(--color-bg-white);
+    }
+
+    .testimonials__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--spacing-lg);
+    }
+
+    .testimonial-card {
+      padding: var(--spacing-xl);
+      background: var(--color-bg);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--color-border);
+    }
+
+    .testimonial-card__stars {
+      display: flex;
+      gap: 2px;
+      margin-bottom: var(--spacing-md);
+      color: var(--color-primary);
+    }
+
+    .testimonial-card__text {
+      font-size: 0.95rem;
+      color: var(--color-text-secondary);
+      line-height: 1.7;
+      margin-bottom: var(--spacing-lg);
+      font-style: italic;
+    }
+
+    .testimonial-card__author {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-md);
+    }
+
+    .testimonial-card__avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1rem;
+      color: white;
+    }
+
+    .testimonial-card__name {
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .testimonial-card__role {
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+    }
+
+    /* ========================================
+       FAQ
+    ======================================== */
+    .faq__list {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-md);
+    }
+
+    .faq__item {
+      background: var(--color-bg-white);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: border-color var(--transition);
+    }
+
+    .faq__item.active {
+      border-color: var(--color-primary);
+    }
+
+    .faq__question {
+      width: 100%;
+      padding: var(--spacing-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--color-text);
+      text-align: left;
+      background: transparent;
+    }
+
+    .faq__question:hover {
+      color: var(--color-primary-dark);
+    }
+
+    .faq__icon {
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      transition: transform var(--transition);
+    }
+
+    .faq__item.active .faq__icon {
+      transform: rotate(45deg);
+    }
+
+    .faq__answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.35s ease;
+    }
+
+    .faq__answer-inner {
+      padding: 0 var(--spacing-lg) var(--spacing-lg);
+      font-size: 0.9rem;
+      color: var(--color-text-secondary);
+      line-height: 1.7;
+    }
+
+    /* ========================================
+       FOOTER
+    ======================================== */
+    .footer {
+      background: var(--color-bg-white);
+      border-top: 1px solid var(--color-border);
+      padding: var(--spacing-3xl) 0 var(--spacing-xl);
+    }
+
+    .footer__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--spacing-2xl);
+      margin-bottom: var(--spacing-2xl);
+    }
+
+    .footer__brand-desc {
+      font-size: 0.9rem;
+      color: var(--color-text-secondary);
+      margin-top: var(--spacing-md);
+      line-height: 1.7;
+      max-width: 300px;
+    }
+
+    .footer__socials {
+      display: flex;
+      gap: var(--spacing-md);
+      margin-top: var(--spacing-lg);
+    }
+
+    .footer__social-link {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--color-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--color-border);
+      transition: all var(--transition);
+    }
+
+    .footer__social-link:hover {
+      background: var(--color-primary-light);
+      border-color: var(--color-primary);
+    }
+
+    .footer__col-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: var(--spacing-md);
+      color: var(--color-text);
+    }
+
+    .footer__links {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-sm);
+    }
+
+    .footer__links a {
+      font-size: 0.9rem;
+      color: var(--color-text-secondary);
+    }
+
+    .footer__links a:hover {
+      color: var(--color-primary-dark);
+    }
+
+    .footer__bottom {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-md);
+      align-items: center;
+      padding-top: var(--spacing-xl);
+      border-top: 1px solid var(--color-border);
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+    }
+
+    /* ========================================
+       WHATSAPP FLOAT
+    ======================================== */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      width: 56px;
+      height: 56px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 90;
+      box-shadow: 0 4px 16px rgba(37, 211, 102, 0.35);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 24px rgba(37, 211, 102, 0.45);
+    }
+
+    .whatsapp-float svg {
+      width: 28px;
+      height: 28px;
+      fill: white;
+    }
+
+    /* ========================================
+       PLACEHOLDER IMAGES (generated via CSS/SVG)
+    ======================================== */
+    .placeholder-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ========================================
+       RESPONSIVE — TABLET (768px)
+    ======================================== */
+    @media (min-width: 768px) {
+      .container {
+        padding: 0 var(--spacing-xl);
+      }
+
+      .header__nav {
+        display: flex;
+      }
+
+      .hamburger {
+        display: none;
+      }
+
+      .header__cta {
+        display: inline-flex;
+      }
+
+      .hero {
+        padding-top: 8rem;
+        padding-bottom: var(--spacing-4xl);
+      }
+
+      .hero__inner {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--spacing-2xl);
+      }
+
+      .hero__stats {
+        max-width: 360px;
+      }
+
+      .stat {
+        text-align: left;
+        background: transparent;
+        border: none;
+        padding: 0;
+      }
+
+      .properties__grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .value__inner {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .projects__grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: auto auto;
+      }
+
+      .projects__item:first-child {
+        grid-row: 1 / 3;
+        aspect-ratio: auto;
+      }
+
+      .testimonials__grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .cta-section__card {
+        padding: var(--spacing-3xl) var(--spacing-2xl);
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--spacing-2xl);
+        text-align: left;
+        align-items: center;
+      }
+
+      .cta-section__text {
+        margin: 0 0 var(--spacing-xl);
+      }
+
+      .cta-section__actions {
+        justify-content: flex-start;
+      }
+
+      .cta-section__images {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--spacing-md);
+        position: relative;
+        z-index: 2;
+      }
+
+      .cta-section__img {
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        aspect-ratio: 3/4;
+      }
+
+      .cta-section__img:nth-child(2) {
+        margin-top: var(--spacing-xl);
+      }
+
+      .cta-section__img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .footer__grid {
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+      }
+
+      .footer__bottom {
+        flex-direction: row;
+        justify-content: space-between;
+      }
+    }
+
+    /* ========================================
+       RESPONSIVE — DESKTOP (1024px)
+    ======================================== */
+    @media (min-width: 1024px) {
+      .section {
+        padding: var(--spacing-4xl) 0;
+      }
+
+      .hero {
+        padding-top: 9rem;
+        padding-bottom: var(--spacing-4xl);
+      }
+
+      .hero__inner {
+        gap: var(--spacing-3xl);
+      }
+
+      .properties__grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .projects__grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .projects__item:first-child {
+        grid-column: 1;
+        grid-row: 1 / 3;
+      }
+
+      .testimonials__grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    /* ========================================
+       ANIMATIONS
+    ======================================== */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#" class="header__logo" aria-label="Lalo Casas - Inicio">
+        <div class="header__logo-icon">LC</div>
+        <span>LaloCasas</span>
+      </a>
+
+      <nav class="header__nav" aria-label="Navegación principal">
+        <a href="#inicio" class="active">Inicio</a>
+        <a href="#propiedades">Propiedades</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+
+      <a href="https://wa.me/521234567890?text=Hola%2C%20me%20interesan%20sus%20propiedades" class="header__cta" target="_blank" rel="noopener">
+        Contáctanos
+      </a>
+
+      <button class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Menú móvil">
+      <a href="#inicio">Inicio</a>
+      <a href="#propiedades">Propiedades</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#contacto">Contacto</a>
+      <a href="https://wa.me/521234567890?text=Hola%2C%20me%20interesan%20sus%20propiedades" class="btn-mobile-cta" target="_blank" rel="noopener">
+        💬 Escríbenos por WhatsApp
+      </a>
+    </nav>
+  </header>
+
+  <!-- ==================== HERO ==================== -->
+  <section class="hero section" id="inicio">
+    <div class="container hero__inner">
+      <div class="hero__content fade-up">
+        <div class="hero__badge">
+          <span class="hero__badge-dot"></span>
+          Tecnología al servicio de tu hogar
+        </div>
+
+        <h1 class="hero__title">
+          Encuentra Tu<br>
+          <span>Hogar Ideal</span><br>
+          Con Nosotros
+        </h1>
+
+        <p class="hero__subtitle">
+          En Lalo Casas usamos tecnología para conectarte con la propiedad perfecta. Compra, renta o invierte con la asesoría de expertos que entienden tus necesidades.
+        </p>
+
+        <div class="hero__actions">
+          <a href="#propiedades" class="btn btn--primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            Ver Propiedades
+          </a>
+          <a href="https://wa.me/521234567890?text=Hola%2C%20quiero%20agendar%20una%20visita" class="btn btn--outline" target="_blank" rel="noopener">
+            Agendar Visita
+          </a>
+        </div>
+
+        <div class="hero__stats">
+          <div class="stat">
+            <div class="stat__number">5K<span>+</span></div>
+            <div class="stat__label">Clientes Felices</div>
+          </div>
+          <div class="stat">
+            <div class="stat__number">200<span>+</span></div>
+            <div class="stat__label">Propiedades</div>
+          </div>
+          <div class="stat">
+            <div class="stat__number">350<span>+</span></div>
+            <div class="stat__label">Reseñas 5 Estrellas</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__visual fade-up" style="position:relative">
+        <div class="blob blob--yellow hero__blob-1"></div>
+        <div class="blob blob--outline hero__blob-2"></div>
+        <div class="hero__image-grid">
+          <div class="hero__img hero__img--large">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='450' viewBox='0 0 800 450'%3E%3Cdefs%3E%3ClinearGradient id='g1' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23e8d5b7'/%3E%3Cstop offset='100%25' style='stop-color:%23f5e6d0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='url(%23g1)' width='800' height='450'/%3E%3Crect x='120' y='80' width='240' height='300' rx='6' fill='%23fff' opacity='0.9'/%3E%3Crect x='130' y='90' width='220' height='180' rx='4' fill='%23d4c4a8'/%3E%3Crect x='130' y='290' width='100' height='12' rx='2' fill='%23ccc'/%3E%3Crect x='130' y='310' width='160' height='8' rx='2' fill='%23ddd'/%3E%3Crect x='420' y='120' width='280' height='240' rx='8' fill='%23f0e4d0'/%3E%3Crect x='440' y='140' width='110' height='80' rx='4' fill='%2389b4c8' opacity='0.6'/%3E%3Crect x='570' y='140' width='110' height='80' rx='4' fill='%2389b4c8' opacity='0.6'/%3E%3Crect x='440' y='240' width='240' height='6' rx='2' fill='%23d4c4a8'/%3E%3Crect x='440' y='260' width='180' height='6' rx='2' fill='%23e0d4c0'/%3E%3Crect x='500' y='330' width='100' height='30' rx='4' fill='%23F5B731' opacity='0.8'/%3E%3C/svg%3E" alt="Casa moderna de dos pisos con fachada blanca y grandes ventanales" class="placeholder-img">
+          </div>
+          <div class="hero__img">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Cdefs%3E%3ClinearGradient id='g2' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%2389b4c8'/%3E%3Cstop offset='100%25' style='stop-color:%23a8d0e0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='url(%23g2)' width='400' height='300'/%3E%3Crect x='40' y='100' width='320' height='160' rx='8' fill='%23fff' opacity='0.9'/%3E%3Crect x='60' y='70' width='100' height='190' rx='4' fill='%23e8ddd0'/%3E%3Crect x='180' y='120' width='60' height='80' rx='3' fill='%2378a8bc' opacity='0.7'/%3E%3Crect x='260' y='120' width='60' height='80' rx='3' fill='%2378a8bc' opacity='0.7'/%3E%3Crect x='140' y='220' width='50' height='40' rx='2' fill='%23c4a882'/%3E%3C/svg%3E" alt="Interior moderno de sala de estar con iluminación natural" class="placeholder-img">
+          </div>
+          <div class="hero__img">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Cdefs%3E%3ClinearGradient id='g3' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23d4e8d0'/%3E%3Cstop offset='100%25' style='stop-color:%23e8f0e4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='url(%23g3)' width='400' height='300'/%3E%3Crect x='50' y='60' width='300' height='200' rx='8' fill='%23fff' opacity='0.85'/%3E%3Crect x='70' y='80' width='120' height='100' rx='4' fill='%23c8dcc0'/%3E%3Crect x='210' y='80' width='120' height='100' rx='4' fill='%23c8dcc0'/%3E%3Crect x='120' y='200' width='160' height='10' rx='2' fill='%23d0d0d0'/%3E%3Crect x='140' y='220' width='120' height='8' rx='2' fill='%23e0e0e0'/%3E%3C/svg%3E" alt="Jardín amplio con áreas verdes y terraza" class="placeholder-img">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FEATURED PROPERTIES ==================== -->
+  <section class="section" id="propiedades">
+    <div class="container">
+      <div class="section__header fade-up">
+        <span class="section__tag">Propiedades Destacadas</span>
+        <h2 class="section__title">Lo Mejor del Mercado Para Ti</h2>
+        <p class="section__subtitle">Cada propiedad ha sido seleccionada para ofrecerte calidad, ubicación y el mejor valor.</p>
+      </div>
+
+      <div class="properties__grid">
+        <!-- Property 1 -->
+        <article class="property-card fade-up">
+          <div class="property-card__img">
+            <span class="property-card__badge property-card__badge--sale">En Venta</span>
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='375' viewBox='0 0 600 375'%3E%3Cdefs%3E%3ClinearGradient id='p1' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23d1e8f0'/%3E%3Cstop offset='100%25' style='stop-color:%23e8f4f8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='url(%23p1)' width='600' height='375'/%3E%3Crect x='80' y='100' width='440' height='220' rx='12' fill='%23ffffff' opacity='0.95'/%3E%3Crect x='100' y='80' width='160' height='220' rx='6' fill='%23e0d0c0'/%3E%3Crect x='300' y='120' width='80' height='100' rx='4' fill='%2390c4d8' opacity='0.6'/%3E%3Crect x='400' y='120' width='80' height='100' rx='4' fill='%2390c4d8' opacity='0.6'/%3E%3Crect x='340' y='250' width='100' height='50' rx='3' fill='%23c0a080'/%3E%3C/svg%3E" alt="Residencia Pino Real, casa moderna de 3 recámaras" class="placeholder-img">
+          </div>
+          <div class="property-card__body">
+            <div class="property-card__price">$3,200,000 <small>MXN</small></div>
+            <h3 class="property-card__name">Residencia Pino Real</h3>
+            <div class="property-card__location">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Zona Norte, Monterrey
+            </div>
+            <div class="property-card__features">
+              <span class="property-card__feature">
+                <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 22V8l9-6 9 6v14"/><path d="M9 22V12h6v10"/></svg>
+                3 Rec.
+              </span>
+              <span class="property-card__feature">
+                <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16a1 1 0 0 1 1 1v3a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-3a1 1 0 0 1 1-1z"/><path d="M6 12V5a2 2 0 0 1 2-2h3v2.25"/></svg>
+                2.5 Baños
+              </span>
+              <span class="property-card__feature">
+                <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h18"/><path d="M12 3v18"/></svg>
+                220 m²
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Property 2 -->
+        <article class="property-card fade-up">
+          <div class="property-card__img">
+            <span class="property-card__badge property-card__badge--rent">En Renta</span>
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='375' viewBox='0 0 600 375'%3E%3Cdefs%3E%3ClinearGradient id='p2' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23f0e8d8'/%3E%3Cstop offset='100%25' style='stop-color:%23f8f0e4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='url(%23p2)' width='600' height='375'/%3E%3Crect x='100' y='60' width='400' height='250' rx='10' fill='%23fff' opacity='0.9'/%3E%3Crect x='120' y='50' width='140' height='200' rx='4' fill='%23d0c0a8'/%3E%3Crect x='280' y='90' width='80' height='60' rx='3' fill='%2380b0c8' opacity='0.5'/%3E%3Crect x='380' y='90' width='80' height='60' rx='3' fill='%2380b0c8' opacity='0.5'/%3E%3Crect x='120' y='270' width='360' height='30' rx='4' fill='%23e8dcd0' opacity='0.7'/%3E%3C/svg%3E" alt="Departamento Loft Centro, espacio moderno con acabados premium" class="placeholder-img">
+          </div>
+          <div class="property-card__body">
+            <div class="property-card__price">$18,500 <small>MXN/mes</small></div>
+            <h3 class="property-card__name">Loft Centro Histórico</h3>
+            <div class="property-card__location">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Centro, Guadalajara
+            </div>
+            <div class="property-card__features">
+              <span class="property-card__feature">
+                <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 22V8l9-6 9 6v14"/><path d="M9 22V12h6v10"/></svg>
+                2 Rec.
+              </span>
+              <span class="property-card__feature">
+                <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16a1 1 0 0 1 1 1v3a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-3a1 1 0 0 1 1-1z"/><path d="M6 12V5a2 2 0 0 1 2-2h3v2.25"/></svg>
+                1 Baño
+              </span>
+              <span class="property-card__feature">
+                <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h18"/><path d="M12 3v18"/></svg>
+                95 m²
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Property 3 -->
+        <article class="property-card fade-up">
+          <div class="property-card__img">
+            <span class="property-card__badge property-card__badge--sale">En Venta</span>
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='375' viewBox='0 0 600 375'%3E%3Cdefs%3E%3ClinearGradient id='p3' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23c8e0c8'/%3E%3Cstop offset='100%25' style='stop-color:%23e0f0e0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='url(%23p3)' width='600' height='375'/%3E%3Crect x='60' y='80' width='480' height='230' rx='10' fill='%23fff' opacity='0.92'/%3E%3Crect x='80' y='60' width='200' height='200' rx='6' fill='%23d0d8c0'/%3E%3Crect x='320' y='110' width='90' height='70' rx='4' fill='%2390b898' opacity='0.5'/%3E%3Crect x='430' y='110' width='90' height='70' rx='4' fill='%2390b898' opacity='0.5'/%3E%3Crect x='320' y='230' width='200' height='50' rx='4' fill='%23c8d8c0' opacity='0.5'/%3E%3C/svg%3E" alt="Casa Residencial Las Lomas con amplio jardín" class="placeholder-img">
+          </div>
+          <div class="property-card__body">
+            <div class="property-card__price">$5,800,000 <small>MXN</small></div>
+            <h3 class="property-card__name">Residencial Las Lomas</h3>
+            <div class="property-card__location">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Lomas de Chapultepec, CDMX
+            </div>
+            <div class="property-card__features">
+              <span class="property-card__feature">
+                <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 22V8l9-6 9 6v14"/><path d="M9 22V12h6v10"/></svg>
+                4 Rec.
+              </span>
+              <span class="property-card__feature">
+                <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16a1 1 0 0 1 1 1v3a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-3a1 1 0 0 1 1-1z"/><path d="M6 12V5a2 2 0 0 1 2-2h3v2.25"/></svg>
+                3.5 Baños
+              </span>
+              <span class="property-card__feature">
+                <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h18"/><path d="M12 3v18"/></svg>
+                380 m²
+              </span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VALUE PROPOSITION ==================== -->
+  <section class="section value" id="nosotros">
+    <div class="container value__inner">
+      <div class="value__images fade-up">
+        <div class="value__img">
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='530' viewBox='0 0 400 530'%3E%3Cdefs%3E%3ClinearGradient id='v1' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23e0d0c0'/%3E%3Cstop offset='100%25' style='stop-color:%23f0e4d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='url(%23v1)' width='400' height='530'/%3E%3Crect x='30' y='40' width='340' height='450' rx='12' fill='%23fff' opacity='0.9'/%3E%3Crect x='50' y='60' width='300' height='200' rx='6' fill='%23d8c8b4'/%3E%3Crect x='50' y='280' width='200' height='14' rx='3' fill='%23ddd'/%3E%3Crect x='50' y='310' width='280' height='10' rx='2' fill='%23e8e8e8'/%3E%3Crect x='50' y='330' width='240' height='10' rx='2' fill='%23e8e8e8'/%3E%3Ccircle cx='80' cy='400' r='20' fill='%23F5B731' opacity='0.4'/%3E%3Crect x='110' y='390' width='120' height='8' rx='2' fill='%23ddd'/%3E%3Crect x='110' y='406' width='80' height='6' rx='2' fill='%23eee'/%3E%3C/svg%3E" alt="Asesor de Lalo Casas mostrando planos de casa" class="placeholder-img">
+        </div>
+        <div class="value__img">
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='530' viewBox='0 0 400 530'%3E%3Cdefs%3E%3ClinearGradient id='v2' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23c8dce8'/%3E%3Cstop offset='100%25' style='stop-color:%23e0ecf4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='url(%23v2)' width='400' height='530'/%3E%3Crect x='40' y='50' width='320' height='430' rx='12' fill='%23fff' opacity='0.9'/%3E%3Crect x='60' y='70' width='280' height='180' rx='6' fill='%23b8ccd8'/%3E%3Crect x='60' y='270' width='160' height='14' rx='3' fill='%23ddd'/%3E%3Crect x='60' y='300' width='260' height='10' rx='2' fill='%23e8e8e8'/%3E%3Crect x='60' y='320' width='220' height='10' rx='2' fill='%23e8e8e8'/%3E%3Crect x='60' y='380' width='140' height='36' rx='6' fill='%23F5B731' opacity='0.6'/%3E%3C/svg%3E" alt="Propiedad con diseño arquitectónico moderno" class="placeholder-img">
+        </div>
+        <!-- Decorative sun -->
+        <svg class="value__decorative-sun" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="30" cy="30" r="12" fill="#F5B731"/>
+          <g stroke="#F5B731" stroke-width="2.5" stroke-linecap="round">
+            <line x1="30" y1="2" x2="30" y2="12"/>
+            <line x1="30" y1="48" x2="30" y2="58"/>
+            <line x1="2" y1="30" x2="12" y2="30"/>
+            <line x1="48" y1="30" x2="58" y2="30"/>
+            <line x1="10" y1="10" x2="17" y2="17"/>
+            <line x1="43" y1="43" x2="50" y2="50"/>
+            <line x1="50" y1="10" x2="43" y2="17"/>
+            <line x1="17" y1="43" x2="10" y2="50"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="value__content fade-up">
+        <span class="section__tag">¿Por Qué Elegirnos?</span>
+        <h2 class="section__title" style="text-align:left;">Te Ayudamos a Encontrar Tu Hogar Ideal</h2>
+        <p style="color:var(--color-text-secondary); margin-top:var(--spacing-md); line-height:1.7;">
+          Combinamos experiencia inmobiliaria con herramientas tecnológicas para que tu búsqueda sea rápida, segura y transparente.
+        </p>
+
+        <div class="value__list">
+          <div class="value__item">
+            <div class="value__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <h3 class="value__item-title">Búsqueda Inteligente</h3>
+              <p class="value__item-desc">Filtra por zona, precio, tipo y más. Nuestra plataforma te muestra solo lo que realmente necesitas.</p>
+            </div>
+          </div>
+
+          <div class="value__item">
+            <div class="value__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div>
+              <h3 class="value__item-title">Transacciones Seguras</h3>
+              <p class="value__item-desc">Acompañamiento legal completo. Cada operación tiene respaldo jurídico para tu tranquilidad.</p>
+            </div>
+          </div>
+
+          <div class="value__item">
+            <div class="value__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </div>
+            <div>
+              <h3 class="value__item-title">Asesoría Personalizada</h3>
+              <p class="value__item-desc">Un agente dedicado que entiende tus necesidades y te guía en cada paso del proceso.</p>
+            </div>
+          </div>
+
+          <div class="value__item">
+            <div class="value__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+            </div>
+            <div>
+              <h3 class="value__item-title">Tours Virtuales 360°</h3>
+              <p class="value__item-desc">Recorre cada propiedad desde la comodidad de tu hogar con nuestra tecnología inmersiva.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FEATURED PROJECTS ==================== -->
+  <section class="section" id="proyectos">
+    <div class="container">
+      <div class="section__header fade-up">
+        <span class="section__tag">Proyectos Destacados</span>
+        <h2 class="section__title">Desarrollos Exclusivos</h2>
+        <p class="section__subtitle">Conoce los proyectos más innovadores en los que estamos trabajando.</p>
+      </div>
+
+      <div class="projects__grid fade-up">
+        <div class="projects__item projects__item--tall">
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='530' viewBox='0 0 400 530'%3E%3Cdefs%3E%3ClinearGradient id='pr1' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%231a1a2e'/%3E%3Cstop offset='100%25' style='stop-color:%232d2d48'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='url(%23pr1)' width='400' height='530'/%3E%3Crect x='60' y='80' width='280' height='370' rx='10' fill='%23fff' opacity='0.1'/%3E%3Crect x='80' y='100' width='100' height='160' rx='4' fill='%23F5B731' opacity='0.2'/%3E%3Crect x='200' y='100' width='100' height='160' rx='4' fill='%23F5B731' opacity='0.15'/%3E%3Crect x='80' y='280' width='220' height='60' rx='4' fill='%23fff' opacity='0.05'/%3E%3Crect x='80' y='360' width='160' height='12' rx='3' fill='%23fff' opacity='0.15'/%3E%3Crect x='80' y='380' width='220' height='8' rx='2' fill='%23fff' opacity='0.08'/%3E%3C/svg%3E" alt="Torre residencial moderna con vista panorámica" class="placeholder-img">
+          <div class="projects__overlay">
+            <h3>Torre Skyline</h3>
+            <p>Departamentos de lujo, CDMX</p>
+          </div>
+        </div>
+
+        <div class="projects__item">
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='250' viewBox='0 0 400 250'%3E%3Cdefs%3E%3ClinearGradient id='pr2' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23d4c4a8'/%3E%3Cstop offset='100%25' style='stop-color:%23e8dcc8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='url(%23pr2)' width='400' height='250'/%3E%3Crect x='30' y='50' width='340' height='160' rx='8' fill='%23fff' opacity='0.85'/%3E%3Crect x='50' y='30' width='120' height='150' rx='4' fill='%23c8b898'/%3E%3Crect x='200' y='70' width='60' height='80' rx='3' fill='%23a0c0d0' opacity='0.5'/%3E%3Crect x='280' y='70' width='60' height='80' rx='3' fill='%23a0c0d0' opacity='0.5'/%3E%3C/svg%3E" alt="Fraccionamiento residencial con casas modernas" class="placeholder-img">
+          <div class="projects__overlay">
+            <h3>Bosques del Valle</h3>
+            <p>Residencial privado, Monterrey</p>
+          </div>
+        </div>
+
+        <div class="projects__item">
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='250' viewBox='0 0 400 250'%3E%3Cdefs%3E%3ClinearGradient id='pr3' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23b8d4e8'/%3E%3Cstop offset='100%25' style='stop-color:%23d0e8f4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='url(%23pr3)' width='400' height='250'/%3E%3Crect x='40' y='40' width='320' height='170' rx='8' fill='%23fff' opacity='0.88'/%3E%3Crect x='60' y='20' width='140' height='160' rx='6' fill='%23a0c4d8'/%3E%3Crect x='220' y='60' width='120' height='80' rx='3' fill='%2390b8cc' opacity='0.4'/%3E%3Crect x='220' y='160' width='120' height='30' rx='4' fill='%23F5B731' opacity='0.4'/%3E%3C/svg%3E" alt="Condominio frente al mar con alberca" class="placeholder-img">
+          <div class="projects__overlay">
+            <h3>Marina Bay</h3>
+            <p>Frente al mar, Cancún</p>
+          </div>
+        </div>
+
+        <div class="projects__item">
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='250' viewBox='0 0 400 250'%3E%3Cdefs%3E%3ClinearGradient id='pr4' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23c8d8c0'/%3E%3Cstop offset='100%25' style='stop-color:%23e0ecd8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='url(%23pr4)' width='400' height='250'/%3E%3Crect x='30' y='30' width='340' height='190' rx='10' fill='%23fff' opacity='0.85'/%3E%3Crect x='50' y='10' width='130' height='170' rx='6' fill='%23b8ccb0'/%3E%3Crect x='200' y='50' width='150' height='100' rx='4' fill='%23a8c0a0' opacity='0.4'/%3E%3Crect x='200' y='170' width='150' height='30' rx='4' fill='%23d0dcc8' opacity='0.6'/%3E%3C/svg%3E" alt="Desarrollo sustentable con áreas verdes" class="placeholder-img">
+          <div class="projects__overlay">
+            <h3>Eco Residencial</h3>
+            <p>Desarrollo sustentable, Querétaro</p>
+          </div>
+        </div>
+
+        <div class="projects__item">
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='250' viewBox='0 0 400 250'%3E%3Cdefs%3E%3ClinearGradient id='pr5' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23e0c8b0'/%3E%3Cstop offset='100%25' style='stop-color:%23f0dcc4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='url(%23pr5)' width='400' height='250'/%3E%3Crect x='50' y='40' width='300' height='170' rx='8' fill='%23fff' opacity='0.9'/%3E%3Crect x='70' y='20' width='110' height='150' rx='4' fill='%23d0b898'/%3E%3Crect x='200' y='60' width='130' height='90' rx='4' fill='%23c8b090' opacity='0.4'/%3E%3C/svg%3E" alt="Conjunto de townhouses modernos" class="placeholder-img">
+          <div class="projects__overlay">
+            <h3>Terraza Park</h3>
+            <p>Townhouses, Guadalajara</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TESTIMONIALS ==================== -->
+  <section class="section testimonials">
+    <div class="container">
+      <div class="section__header fade-up">
+        <span class="section__tag">Testimonios</span>
+        <h2 class="section__title">Lo Que Dicen Nuestros Clientes</h2>
+        <p class="section__subtitle">Historias reales de personas que encontraron su hogar con nosotros.</p>
+      </div>
+
+      <div class="testimonials__grid">
+        <div class="testimonial-card fade-up">
+          <div class="testimonial-card__stars">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p class="testimonial-card__text">"Encontramos nuestra casa ideal en menos de 2 semanas. La plataforma de Lalo Casas hizo todo más fácil y su asesor fue increíble durante todo el proceso."</p>
+          <div class="testimonial-card__author">
+            <div class="testimonial-card__avatar" style="background:#F5B731;">MR</div>
+            <div>
+              <div class="testimonial-card__name">María Rodríguez</div>
+              <div class="testimonial-card__role">Compradora, Monterrey</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card fade-up">
+          <div class="testimonial-card__stars">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p class="testimonial-card__text">"Como inversionista, valoro la transparencia. Lalo Casas me dio datos reales del mercado y me ayudó a tomar la mejor decisión. 100% recomendados."</p>
+          <div class="testimonial-card__author">
+            <div class="testimonial-card__avatar" style="background:#2d2d48;">CG</div>
+            <div>
+              <div class="testimonial-card__name">Carlos García</div>
+              <div class="testimonial-card__role">Inversionista, CDMX</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card fade-up">
+          <div class="testimonial-card__stars">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p class="testimonial-card__text">"Rentamos un departamento precioso. Los tours virtuales nos ahorraron mucho tiempo y pudimos decidir sin presión. El equipo es muy profesional."</p>
+          <div class="testimonial-card__author">
+            <div class="testimonial-card__avatar" style="background:#6b8e5a;">AL</div>
+            <div>
+              <div class="testimonial-card__name">Ana López</div>
+              <div class="testimonial-card__role">Inquilina, Guadalajara</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CTA SECTION ==================== -->
+  <section class="cta-section" id="contacto">
+    <div class="container">
+      <div class="cta-section__card fade-up">
+        <div>
+          <h2 class="cta-section__title">Consigue Tu Casa<br>de Ensueño</h2>
+          <p class="cta-section__text">
+            No dejes pasar la oportunidad. Agenda una asesoría gratuita y comienza a vivir donde siempre soñaste.
+          </p>
+          <div class="cta-section__actions">
+            <a href="https://wa.me/521234567890?text=Hola%2C%20quiero%20una%20asesor%C3%ADa%20gratuita" class="btn btn--primary" target="_blank" rel="noopener">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.553 4.12 1.52 5.855L0 24l6.335-1.652A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.82c-1.978 0-3.81-.558-5.376-1.523l-.386-.228-3.997 1.047 1.068-3.898-.253-.4A9.78 9.78 0 012.18 12c0-5.422 4.398-9.82 9.82-9.82 5.422 0 9.82 4.398 9.82 9.82 0 5.422-4.398 9.82-9.82 9.82z"/></svg>
+              Asesoría Gratis
+            </a>
+            <a href="tel:+521234567890" class="btn btn--outline">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              Llamar Ahora
+            </a>
+          </div>
+        </div>
+        <div class="cta-section__images">
+          <div class="cta-section__img">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='400' viewBox='0 0 300 400'%3E%3Cdefs%3E%3ClinearGradient id='c1' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23d0e0f0'/%3E%3Cstop offset='100%25' style='stop-color:%23e8f0f8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='url(%23c1)' width='300' height='400'/%3E%3Crect x='20' y='30' width='260' height='340' rx='10' fill='%23fff' opacity='0.9'/%3E%3Crect x='40' y='50' width='220' height='150' rx='6' fill='%23b0cce0'/%3E%3Crect x='40' y='220' width='140' height='12' rx='3' fill='%23ddd'/%3E%3Crect x='40' y='245' width='200' height='8' rx='2' fill='%23eee'/%3E%3Crect x='40' y='300' width='100' height='34' rx='6' fill='%23F5B731' opacity='0.5'/%3E%3C/svg%3E" alt="Casa moderna con fachada iluminada" class="placeholder-img">
+          </div>
+          <div class="cta-section__img">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='400' viewBox='0 0 300 400'%3E%3Cdefs%3E%3ClinearGradient id='c2' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23e0d8c8'/%3E%3Cstop offset='100%25' style='stop-color:%23f0e8d8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='url(%23c2)' width='300' height='400'/%3E%3Crect x='20' y='30' width='260' height='340' rx='10' fill='%23fff' opacity='0.9'/%3E%3Crect x='40' y='50' width='220' height='150' rx='6' fill='%23d4c4a8'/%3E%3Crect x='40' y='220' width='160' height='12' rx='3' fill='%23ddd'/%3E%3Crect x='40' y='245' width='190' height='8' rx='2' fill='%23eee'/%3E%3Crect x='40' y='300' width='100' height='34' rx='6' fill='%23F5B731' opacity='0.5'/%3E%3C/svg%3E" alt="Residencia con acabados de lujo" class="placeholder-img">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FAQ ==================== -->
+  <section class="section">
+    <div class="container">
+      <div class="section__header fade-up">
+        <span class="section__tag">Preguntas Frecuentes</span>
+        <h2 class="section__title">¿Tienes Dudas?</h2>
+        <p class="section__subtitle">Aquí respondemos las preguntas más comunes de nuestros clientes.</p>
+      </div>
+
+      <div class="faq__list fade-up">
+        <div class="faq__item active">
+          <button class="faq__question" aria-expanded="true">
+            ¿Cómo puedo agendar una visita a una propiedad?
+            <svg class="faq__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+          <div class="faq__answer" style="max-height:200px;">
+            <div class="faq__answer-inner">
+              Puedes agendar una visita directamente por WhatsApp, llamándonos, o a través de nuestro formulario de contacto. Nuestro equipo te responderá en menos de 30 minutos para coordinar la cita.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq__item">
+          <button class="faq__question" aria-expanded="false">
+            ¿Qué documentos necesito para comprar una propiedad?
+            <svg class="faq__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+          <div class="faq__answer">
+            <div class="faq__answer-inner">
+              Generalmente necesitas: identificación oficial vigente, comprobante de domicilio, comprobante de ingresos y, en caso de crédito hipotecario, tu pre-aprobación bancaria. Nosotros te guiamos en todo el proceso.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq__item">
+          <button class="faq__question" aria-expanded="false">
+            ¿Ofrecen asesoría para créditos hipotecarios?
+            <svg class="faq__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+          <div class="faq__answer">
+            <div class="faq__answer-inner">
+              Sí, contamos con alianzas con las principales instituciones bancarias. Te ayudamos a comparar opciones, tasas y plazos para que encuentres el crédito que mejor se adapte a tu presupuesto.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq__item">
+          <button class="faq__question" aria-expanded="false">
+            ¿Puedo rentar antes de decidir comprar?
+            <svg class="faq__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+          <div class="faq__answer">
+            <div class="faq__answer-inner">
+              Algunas de nuestras propiedades ofrecen esquema de renta con opción a compra. Pregunta a tu asesor por las propiedades disponibles con esta modalidad.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq__item">
+          <button class="faq__question" aria-expanded="false">
+            ¿Los tours virtuales están disponibles para todas las propiedades?
+            <svg class="faq__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+          <div class="faq__answer">
+            <div class="faq__answer-inner">
+              La mayoría de nuestras propiedades destacadas cuentan con tours virtuales 360°. Estamos trabajando para tener esta funcionalidad disponible en todo nuestro catálogo.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <a href="#" class="header__logo" aria-label="Lalo Casas">
+            <div class="header__logo-icon">LC</div>
+            <span>LaloCasas</span>
+          </a>
+          <p class="footer__brand-desc">
+            Tecnología y experiencia al servicio de tu próximo hogar. Compra, renta o invierte con la confianza de un equipo que te respalda.
+          </p>
+          <div class="footer__socials">
+            <a href="#" class="footer__social-link" aria-label="Facebook">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="#" class="footer__social-link" aria-label="Instagram">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="#" class="footer__social-link" aria-label="TikTok">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1 0-5.78 2.92 2.92 0 0 1 .88.13V9.02a6.27 6.27 0 0 0-.88-.07 6.34 6.34 0 0 0 0 12.68 6.34 6.34 0 0 0 6.34-6.34V9.06a8.16 8.16 0 0 0 3.76.92V6.69z"/></svg>
+            </a>
+            <a href="#" class="footer__social-link" aria-label="YouTube">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.55A3.02 3.02 0 0 0 .5 6.19 31.7 31.7 0 0 0 0 12a31.7 31.7 0 0 0 .5 5.81 3.02 3.02 0 0 0 2.12 2.14c1.88.55 9.38.55 9.38.55s7.5 0 9.38-.55a3.02 3.02 0 0 0 2.12-2.14A31.7 31.7 0 0 0 24 12a31.7 31.7 0 0 0-.5-5.81zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer__col-title">Acerca</h4>
+          <nav class="footer__links">
+            <a href="#nosotros">Nosotros</a>
+            <a href="#propiedades">Propiedades</a>
+            <a href="#proyectos">Proyectos</a>
+            <a href="#">Vacantes</a>
+          </nav>
+        </div>
+
+        <div>
+          <h4 class="footer__col-title">Ayuda</h4>
+          <nav class="footer__links">
+            <a href="#">Términos y Condiciones</a>
+            <a href="#">Política de Privacidad</a>
+            <a href="#">Soporte</a>
+            <a href="#">Blog</a>
+          </nav>
+        </div>
+
+        <div>
+          <h4 class="footer__col-title">Contacto</h4>
+          <nav class="footer__links">
+            <a href="mailto:hola@lalocasas.com">hola@lalocasas.com</a>
+            <a href="tel:+521234567890">+52 (123) 456-7890</a>
+            <a href="#">Monterrey, N.L., México</a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>&copy; 2026 Lalo Casas. Todos los derechos reservados.</p>
+        <p>Diseñado con tecnología para ti.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== WHATSAPP FLOAT ==================== -->
+  <a href="https://wa.me/521234567890?text=Hola%2C%20me%20interesan%20sus%20propiedades" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.126.553 4.12 1.52 5.855L0 24l6.335-1.652A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.82c-1.978 0-3.81-.558-5.376-1.523l-.386-.228-3.997 1.047 1.068-3.898-.253-.4A9.78 9.78 0 012.18 12c0-5.422 4.398-9.82 9.82-9.82 5.422 0 9.82 4.398 9.82 9.82 0 5.422-4.398 9.82-9.82 9.82z"/></svg>
+  </a>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // Header scroll effect
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 20);
+    }, { passive: true });
+
+    // Hamburger menu
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    hamburger.addEventListener('click', () => {
+      const isActive = hamburger.classList.toggle('active');
+      mobileMenu.classList.toggle('active');
+      hamburger.setAttribute('aria-expanded', isActive);
+      document.body.style.overflow = isActive ? 'hidden' : '';
+    });
+
+    // Close mobile menu on link click
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        mobileMenu.classList.remove('active');
+        hamburger.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      });
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          const offset = 80;
+          const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      });
+    });
+
+    // FAQ accordion
+    document.querySelectorAll('.faq__question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        const answer = item.querySelector('.faq__answer');
+        const isActive = item.classList.contains('active');
+
+        // Close all
+        document.querySelectorAll('.faq__item').forEach(i => {
+          i.classList.remove('active');
+          i.querySelector('.faq__question').setAttribute('aria-expanded', 'false');
+          i.querySelector('.faq__answer').style.maxHeight = null;
+        });
+
+        // Open clicked (if was closed)
+        if (!isActive) {
+          item.classList.add('active');
+          btn.setAttribute('aria-expanded', 'true');
+          answer.style.maxHeight = answer.scrollHeight + 'px';
+        }
+      });
+    });
+
+    // Intersection Observer for fade-up animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    // Active nav link on scroll
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.header__nav a');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        const top = section.offsetTop - 100;
+        if (window.pageYOffset >= top) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === '#' + current) {
+          link.classList.add('active');
+        }
+      });
+    }, { passive: true });
+  </script>
+</body>
+</html>
